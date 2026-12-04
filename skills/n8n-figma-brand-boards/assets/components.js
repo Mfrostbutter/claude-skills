@@ -49,7 +49,8 @@ const kLabel = capSet.addComponentProperty("Label", "TEXT", "LABEL");
 for (const v of capSet.children) v.findOne(n => n.name === "Label").componentPropertyReferences = { characters: kLabel };
 capSet.x = 0; capSet.y = cardSet.height + 80;
 
-// Logos: paste SYMBOL and WORD path data from designer/brand-2026/logo/n8n-lockup-black.svg
+// Logos: paste the two path d values of the black lockup SVG (assets/logo/n8n-lockup-black.svg
+// where bundled, else the brand team's logo pack): the symbol path, then the wordmark path
 const SYMBOL = "PASTE_SYMBOL_PATH_D"; const WORD = "PASTE_WORDMARK_PATH_D";
 const lockup = (symFill, wordFill) => `<svg width="267" height="54" viewBox="0 0 267 54" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 0.3)"><path d="${SYMBOL}" fill="${symFill}"/></g><g transform="translate(173.55 0.3)"><path d="${WORD}" fill="${wordFill}"/></g></svg>`;
 const symbolSvg = fill => `<svg width="133.5" height="53.4" viewBox="0 0 133.5 53.4" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${SYMBOL}" fill="${fill}"/></svg>`;
