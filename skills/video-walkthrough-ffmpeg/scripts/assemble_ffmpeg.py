@@ -15,6 +15,7 @@ from pathlib import Path
 
 CUT = os.environ.get("CUT", "main")
 LT_X = "W-w-64" if os.environ.get("LT_POS", "left") == "right" else "64"  # lower-third side; right clears n8n zoom controls
+LT_Y = os.environ.get("LT_Y", "H-h-64")  # lower-third vertical position; a pixel value moves it off the bottom edge
 QUALITY = os.environ.get("QUALITY", "review")
 ROOT = Path(__file__).resolve().parent.parent
 VO = {s["id"]: s for s in json.loads((ROOT / "vo" / CUT / "manifest.json").read_text())["scenes"]}
@@ -58,7 +59,7 @@ for sid in sorted(VO):
         inputs += ["-loop", "1", "-framerate", "30", "-i", str(lower)]  # loop the still; a one-frame input ends the overlay at t=0
         vf += (f";[2:v]format=rgba,fade=t=in:st={LT_IN}:d={LT_FADE}:alpha=1,"
                f"fade=t=out:st={dur - LT_OUT_BEFORE_END:.2f}:d={LT_FADE}:alpha=1[lt];"
-               f"[v0][lt]overlay=x={LT_X}:y=H-h-64:shortest=0[v]")
+               f"[v0][lt]overlay=x={LT_X}:y={LT_Y}:shortest=0[v]")
     else:
         vf += ";[v0]null[v]"
     ms = int(VO_LEAD * 1000)

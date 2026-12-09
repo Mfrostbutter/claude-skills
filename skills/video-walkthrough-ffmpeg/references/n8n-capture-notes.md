@@ -96,3 +96,42 @@ the demo login and API key into the process environment; `scripts/vo.sh` passes 
 - `frames.py` has no scene filter; it fails on a clip that is still being written. Run it after the capture.
 - The wrapper's `; echo "exit $?"` masks a Python traceback: grep the log for `Traceback` before trusting
   exit 0.
+
+## n8n 2.48 canvas chat (added 2026-11-28, FDE take-home A shoot)
+
+- The "Open chat" button (`[data-test-id=execute-workflow-button-<TriggerName>]`) sits under the vue-flow pane for
+  Playwright: a locator click times out on "pane intercepts pointer events". Click it with `page.evaluate(... .click())`.
+- Chat input: `textarea[placeholder*='Type message']` (a bare `textarea` matches sticky-note editors first). Messages:
+  `.chat-messages-list .chat-message`; the run tree is under `[data-test-id=logs-panel]`, rows by `:text-is('<NodeName>')`.
+- The chat column is 562 px and its text 16 px: unreadable at 1080p. Drag the Chat/Logs divider (2 px right of
+  `.chat-layout`) by 300 px, drag the panel's top edge up by about 170 px, re-fit the canvas with
+  `[data-test-id=zoom-to-fit]`, and raise the message font with injected CSS.
+- The "Talk to your agents here" hint has no stable container: click its "Got it" button by text through `evaluate`.
+  The 3.0 migration banner is `[data-test-id=banner-stack]`.
+- A model at temperature 0 still varies run to run (the same message got a one-turn answer and a clarifying question
+  on consecutive takes). Write the voice line so it holds for either path and branch the scene on the reply text.
+- A lower third at the bottom covers the canvas and the chat button: `LT_POS=right LT_Y=150` puts it in the empty
+  top-right of a fitted canvas.
+
+## n8n 2.48 setup steps on camera (added 2026-11-28, candidate guide shoot)
+
+- New workflow: `/workflow/new?projectId=<id>`. Import: `[data-test-id=workflow-menu]`, hover
+  `workflow-menu-item-import`, click `workflow-menu-item-import-from-file` inside `page.expect_file_chooser()` and
+  `set_files()`. The file dialog is not drawn headless; the canvas fills. Export is `workflow-menu-item-download`
+  inside `page.expect_download()`.
+- Publish: `workflow-open-publish-modal-button`, then `workflow-publish-button`; a "Workflow published" modal follows.
+- Pickers show the whole instance (other projects' workflow and credential names). Hide every row but the one the
+  scene needs from an init script with a MutationObserver: `[data-test-id=rlc-item]` rows read
+  "<Project> — <Name>"; `.el-select-dropdown__item` has a disabled group-header row, so click `:not(.is-disabled)`.
+- Opening a model node with no credential auto-selects one, and importing a workflow raises a "Credentials
+  auto-added" toast naming it. `.el-notification{display:none}` in the hide CSS keeps internal names off screen.
+- The chat panel's open state and size persist across a reload: size it off camera, click "Hide chat" by text, start
+  the take, click "Open chat" on camera.
+- Per-scene server state: give `Capture(reset=fn)` a function that runs a state script per scene id (clean, then
+  recreate tagged demo copies through the API). Archive the copies afterwards.
+- Filming a setup is a test of the setup. This shoot found that a tool node imported with an empty workflow
+  reference loses its input mappings. Read the saved workflow back through the API after each on-camera step before
+  trusting the picture.
+- `lower_thirds.json` takes `_kickers: {<cut>: "<label>"}` for a cut whose audience should not see the shared kicker.
+- Audience check before filming setup: for a technical viewer (a candidate, an engineer) do not film menu clicks for
+  import or publish. One card naming the steps and pointing at the written instructions, then the canvas and the chat.

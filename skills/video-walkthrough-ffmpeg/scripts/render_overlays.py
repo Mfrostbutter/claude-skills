@@ -4,6 +4,7 @@ IN: scenes/lower.html (reads ?text= and ?kicker=), scenes/outro.html, scenes/low
 OUT: overlays/<cut>/lower_NN.png, overlays/outro.png, captures/<cut>/outro.mp4 (5 s, silent, 30 fps).
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 from urllib.parse import urlencode
@@ -13,7 +14,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = ROOT / "scenes"
 LT = json.loads((SCENES / "lower_thirds.json").read_text())
-KICKER = json.loads((SCENES / "lower_thirds.json").read_text()).get("_kicker")
+_LT = json.loads((SCENES / "lower_thirds.json").read_text())
+KICKER = (_LT.get("_kickers") or {}).get(os.environ.get("CUT", "main"), _LT.get("_kicker"))  # per-cut kicker, else the shared one
 
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True)
