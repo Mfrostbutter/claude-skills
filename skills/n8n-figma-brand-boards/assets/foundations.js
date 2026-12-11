@@ -1,6 +1,6 @@
 // use_figma, Design file, run once. Pages, n8n Primitives, n8n Color (Light +
 // Dark), n8n Shape, nine n8n/ text styles. Idempotent by name. Returns the ids;
-// save them to the ledger. Values from designer/brand-2026/tokens/colors.json.
+// save them to the ledger. Values: the October 2026 brand tokens (guidelines.n8n.design).
 const names = ["Cover", "Foundations", "Components", "Boards"];  // rename "Boards" for the subject
 const pages = {};
 const first = figma.root.children[0];

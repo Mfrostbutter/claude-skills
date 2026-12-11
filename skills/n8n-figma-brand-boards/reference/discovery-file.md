@@ -3,8 +3,8 @@
 https://www.figma.com/design/OWCUEkb18MVSqNFX6Rrbbg (file key
 `OWCUEkb18MVSqNFX6Rrbbg`, n8n GmbH org). Built 2026-10-19 from the three
 Discovery FigJam boards (proposal 26K7xWgyrWrOCEsWc73Itk, how it works
-EATlRMf71H7f5622mlTNv5, step by step hzxVBGhBs58TJCmP9YVkCE). Content and
-decisions live in `n8n-fde-harness/discovery/`; this file is the branded print.
+EATlRMf71H7f5622mlTNv5, step by step hzxVBGhBs58TJCmP9YVkCE). The FigJam
+boards carry the content and the decisions; this file is the branded print.
 
 ## Pages and boards
 

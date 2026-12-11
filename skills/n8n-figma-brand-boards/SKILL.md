@@ -18,7 +18,9 @@ as finished slides. Built from a FigJam board (the content source) or from an
 outline. Load `figma-use` and `figma-generate-design` before the first
 `use_figma`; load `figma-generate-library` for the foundations step. The general
 operating manual is `figma-design-build`; this skill is the n8n-brand recipe on
-top of it. Brand values and rules come from `n8n-brand`; do not retype hex.
+top of it. The colour, type and shape values are in `assets/foundations.js`; do
+not retype hex. The rules are the brand team's: guidelines.n8n.design and its
+`n8ndesign.md` (Build with AI). A seat with the `n8n-brand` skill loads that too.
 
 ## Procedure
 
@@ -42,7 +44,9 @@ top of it. Brand values and rules come from `n8n-brand`; do not retype hex.
 4. **Components.** Run `assets/components.js`: `Card` (Role = Customer, Us,
    Discovery; Title, Subtitle, Show subtitle properties; fixed width, hug height)
    and `Capsule` (Tone = Light, Dark, Pink; Label), plus the lockups and the pink
-   symbol imported with `createNodeFromSvg` from the brand SVG paths. Screenshot
+   symbol imported with `createNodeFromSvg` from the two paths of the black lockup
+   SVG (`assets/logo/n8n-lockup-black.svg` where the skill bundles it, else the
+   brand team's logo pack). Screenshot
    the sets before going on.
 5. **Artboards.** One `use_figma` per board, each starting with the prelude in
    `assets/prelude.js` (card, cap, text, logo, footer, legend, arrow). 1920x1080,
@@ -65,8 +69,7 @@ top of it. Brand values and rules come from `n8n-brand`; do not retype hex.
 ## Graphic elements (grid, dots, deboss, capsules, nodes)
 
 `assets/toolkit.js` carries the brand's graphic elements as `use_figma` helpers,
-ported from Juanma Ramiau's n8n Design Toolkit plugin (vendored in the harness at
-`designer/brand-2026/figma-toolkit/`, for Figma Desktop): `gridLayout` and
+ported from Juanma Ramiau's n8n Design Toolkit plugin for Figma Desktop: `gridLayout` and
 `guideGrid` (36 px module, 72 margins, native layout grids), `dotGrid` and
 `dotCover` (the six dot presets, masked to the content area, whole dots hidden
 behind a box), `deboss` (the five background themes with their exact inner
@@ -75,8 +78,8 @@ shadows), `pills` (the 72 px capsule with dot or cross connectors), `headline`
 `nodeInstance` and `connect` (the library node component and the editor curve),
 `libLogo` (the brand library lockup by key, with the file's `Logo/*` as fallback).
 Every colour resolves per graphic mode from the frame background (Light, Dark,
-Maker) on the brand team's official values in `designer/brand-2026/n8ndesign.md`;
-`graphic-modes.md` in n8n-brand lists where the plugin differs. Run
+Maker) on the brand team's official values in `n8ndesign.md`, which wins where
+the Desktop plugin differs. Run
 `clearGuides` before handover: the cross grid is never visible in the output.
 Library keys resolved org-wide through the MCP without the library being added
 to the file. Verified 2026-10-29 on the "Toolkit test" page of the video
@@ -123,5 +126,5 @@ Discovery file, nine sections, 7890px tall.
 ## Worked example
 
 `reference/discovery-file.md`: the Discovery (n8n brand) file, with page, board,
-component and variable ids, built 2026-10-19 from the three Discovery FigJam
-boards in `n8n-fde-harness/discovery/`.
+component and variable ids, built 2026-10-19 from three Discovery FigJam
+boards.

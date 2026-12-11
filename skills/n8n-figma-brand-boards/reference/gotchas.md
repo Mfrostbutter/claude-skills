@@ -74,7 +74,7 @@ Dated 2026-10-19, Figma MCP `use_figma` against an org Design file.
 - `get_screenshot` returns a 1024-wide preview URL; download and read it.
   Enough to spot overlaps and clipping, not enough to judge 1px strokes.
 
-## Learned 2026-11-11 (PG Order PoC presenter guide, file 09j5AhjEtO7fpxuD4C7Bu9)
+## Learned 2026-11-11 (a nine-board presenter guide)
 - A fixed-width column label (`text(..., w=700)`) keeps its 700 px box, so capsules
   placed at `label.x + label.width` land in the next column. Right-align the capsules to
   the column's right edge (940 or 1840) instead, or create the label without a width.

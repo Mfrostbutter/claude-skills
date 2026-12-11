@@ -1,9 +1,9 @@
 // n8n graphic elements for use_figma, after Juanma Ramiau's n8n Design Toolkit
-// plugin (designer/brand-2026/figma-toolkit). Paste the helpers you need under
-// the board prelude. Values and rules: n8n-brand/reference/graphic-modes.md and
-// designer/brand-2026/n8ndesign.md (the official file wins where the plugin
-// differs). Colours are hex here, resolved per graphic mode from the frame
-// background, because these elements are fixed by the brand, not themed.
+// plugin for Figma Desktop. Paste the helpers you need under the board prelude.
+// Values and rules: the brand team's n8ndesign.md at guidelines.n8n.design (the
+// official file wins where the plugin differs). Colours are hex here, resolved
+// per graphic mode from the frame background, because these elements are fixed
+// by the brand, not themed.
 const MODULE = 36, MAJOR = 72;
 const hex = h => { h = h.replace("#", ""); return { r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255 }; };
 const rgbToHex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
